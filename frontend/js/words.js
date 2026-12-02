@@ -532,7 +532,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (!name || !currentFolderId) return;
 
-        await window.langlySession.request(`${BASE_URL}/modules/?name=${name}&folder_id=${currentFolderId}`, {
+        const params = new URLSearchParams({ name, folder_id: currentFolderId });
+        await window.langlySession.request(`${BASE_URL}/modules/?${params}`, {
             method: "POST",
             headers: { Authorization: `Bearer ${token}` }
         });
@@ -631,7 +632,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             </div>
         `;
 
-        card.querySelector(".module-name").textContent = module.name ?? "";
+        const name = card.querySelector(".module-name");
+        name.textContent = module.name ?? "";
+        name.title = name.textContent;
 
         const deleteBtn = card.querySelector(".delete-btn");
         const lessonBtn = card.querySelector(".lesson-btn");
